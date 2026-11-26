@@ -1,0 +1,28 @@
+server:
+  error:
+    include-message: always
+  port: 8081
+spring:
+  boot:
+    admin:
+      client:
+        url: ${ADMIN_SERVER_URL:http://localhost:9090}
+        instance:
+          prefer-ip: true
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:3306/user_db?createDatabaseIfNotExist=true
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:Prathika@123}
+  jpa:
+    hibernate:
+      ddl-auto: update
+jwt:
+  secret: ${JWT_SECRET:change-me-to-a-long-random-secret-at-least-32-chars}
+  expiry-ms: 3600000
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

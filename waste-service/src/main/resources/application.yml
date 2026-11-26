@@ -1,0 +1,30 @@
+server:
+  error:
+    include-message: always
+  port: 8082
+spring:
+  boot:
+    admin:
+      client:
+        url: ${ADMIN_SERVER_URL:http://localhost:9090}
+        instance:
+          prefer-ip: true
+  application:
+    name: waste-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:3306/waste_db?createDatabaseIfNotExist=true
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    port: 5672
+    username: ${RABBIT_USER}
+    password: ${RABBIT_PASSWORD}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

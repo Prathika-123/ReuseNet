@@ -1,0 +1,13 @@
+# Local dev only: one MySQL container (each service creates its own database) + RabbitMQ.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"   # management UI: http://localhost:15672  (guest / guest)

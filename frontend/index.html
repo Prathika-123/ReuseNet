@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReUseNet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>♻ ReUseNet</h1>
+    <div id="who" hidden><span id="whoText"></span> <button id="logout" class="ghost">Log out</button></div>
+  </header>
+  <div id="msg" hidden></div>
+
+  <main>
+    <section id="auth" class="card">
+      <div class="two">
+        <form id="loginForm">
+          <h2>Log in</h2>
+          <input name="username" placeholder="Username" required>
+          <input name="password" type="password" placeholder="Password" required>
+          <button>Log in</button>
+        </form>
+        <form id="registerForm">
+          <h2>Register</h2>
+          <input name="username" placeholder="Username" required>
+          <input name="password" type="password" placeholder="Password (min 6)" minlength="6" required>
+          <select name="role">
+            <option value="CITIZEN">Citizen / Business</option>
+            <option value="DRIVER">Driver</option>
+            <option value="FACILITY">Recycling centre</option>
+            <option value="ADMIN">Administrator</option>
+          </select>
+          <button>Register</button>
+        </form>
+      </div>
+    </section>
+    <section id="view"></section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
